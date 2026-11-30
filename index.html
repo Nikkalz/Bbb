@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16120f">
+<meta name="description" content="Velora Boutique – premium everyday fashion for women and men. Order on WhatsApp.">
+<title>Velora Boutique | Dress the part. Own the moment.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf7f2; --bg2:#f1ebe1; --ink:#1b1714; --soft:#6f655b; --card:#fff;
+  --accent:#b08d57; --accent2:#d4b27a; --dark:#16120f; --cream:#f6efe3; --wa:#25d366;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+section{scroll-margin-top:70px;padding:84px 20px}
+.wrap{max-width:1120px;margin:0 auto}
+.eyebrow{color:var(--accent);letter-spacing:.24em;text-transform:uppercase;font-size:.78rem;font-weight:600}
+h2{font-family:var(--serif);font-size:clamp(2.2rem,7vw,3.4rem);line-height:1.1;margin:8px 0 14px;font-weight:600}
+.lead{color:var(--soft);max-width:560px}
+.center{text-align:center}.center .lead{margin:0 auto}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:15px 30px;border-radius:50px;font-weight:600;font-size:1rem;border:2px solid transparent;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s;min-height:50px;font-family:inherit}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#1a130b}
+.btn-gold:hover{box-shadow:0 10px 28px rgba(176,141,87,.4);transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(246,239,227,.55);color:var(--cream);background:rgba(0,0,0,.2)}
+.btn-ghost:hover{border-color:var(--accent2);color:var(--accent2)}
+.btn-wa{background:var(--wa);color:#06361a}
+.btn-wa:hover{box-shadow:0 10px 28px rgba(37,211,102,.35);transform:translateY(-2px)}
+
+/* Nav */
+header{position:fixed;top:0;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top,0px);transition:background .3s,box-shadow .3s;color:var(--cream)}
+header.solid{background:rgba(22,18,15,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(0,0,0,.3)}
+.nav{max-width:1120px;margin:0 auto;height:68px;padding:0 20px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--serif);font-size:1.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.logo span{color:var(--accent2);font-weight:500;font-size:.62em;letter-spacing:.3em;margin-left:6px}
+.links{display:flex;gap:34px;list-style:none;align-items:center}
+.links a{font-size:.95rem;font-weight:500;position:relative;padding:6px 0;color:var(--cream)}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--accent2);transition:width .3s}
+.links a:hover::after,.links a.active::after{width:100%}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;position:relative}
+.burger span,.burger span::before,.burger span::after{display:block;width:24px;height:2px;background:var(--cream);position:absolute;left:10px;transition:.3s}
+.burger span{top:21px}.burger span::before{content:"";top:-8px;left:0}.burger span::after{content:"";top:8px;left:0}
+.burger.open span{background:transparent}.burger.open span::before{transform:translateY(8px) rotate(45deg)}.burger.open span::after{transform:translateY(-8px) rotate(-45deg)}
+
+/* Hero */
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:120px 20px 80px;position:relative;color:var(--cream);
+  background:linear-gradient(180deg,rgba(22,18,15,.5),rgba(22,18,15,.85)),url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat,#3a2f25}
+.hero h1{font-family:var(--serif);font-size:clamp(2.9rem,11vw,5.8rem);line-height:1;max-width:780px;margin:14px 0 22px;font-weight:600}
+.hero h1 em{color:var(--accent2);font-style:italic}
+.hero p{max-width:520px;color:#e8dfd0;font-size:1.08rem;margin-bottom:34px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);width:26px;height:42px;border:2px solid rgba(246,239,227,.5);border-radius:20px}
+.scroll::after{content:"";position:absolute;top:8px;left:50%;width:4px;height:8px;margin-left:-2px;background:var(--accent2);border-radius:4px;animation:wheel 1.8s infinite}
+@keyframes wheel{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(14px)}}
+
+/* Perks strip */
+.perks{background:var(--dark);color:var(--cream);padding:26px 20px}
+.perks .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;text-align:center;font-size:.92rem}
+.perks b{display:block;color:var(--accent2);font-weight:600}
+
+/* Shop */
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:34px 0 40px}
+.chip{background:transparent;border:1.5px solid rgba(176,141,87,.5);color:var(--ink);padding:10px 24px;border-radius:40px;font-size:.92rem;font-weight:500;cursor:pointer;font-family:inherit;transition:.25s;min-height:44px}
+.chip.on,.chip:hover{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:26px}
+.item{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s;box-shadow:0 2px 14px rgba(60,40,20,.07)}
+.item:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(60,40,20,.16)}
+.pic{height:340px;overflow:hidden;background:linear-gradient(135deg,#e8dccb,#d8c8b2);position:relative}
+.pic img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.item:hover .pic img{transform:scale(1.07)}
+.tag{position:absolute;top:14px;left:14px;background:var(--ink);color:var(--cream);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;border-radius:30px}
+.info{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.info h3{font-family:var(--serif);font-size:1.45rem;line-height:1.2;font-weight:600}
+.price{color:var(--accent2);font-weight:600;white-space:nowrap;filter:brightness(.8)}
+.info p{color:var(--soft);font-size:.93rem;margin:8px 0 16px;flex:1}
+.size{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:.88rem;color:var(--soft)}
+.size select{flex:1;padding:11px 12px;border-radius:10px;border:1.5px solid #ddd2c2;background:#fff;font-family:inherit;font-size:1rem;color:var(--ink);min-height:44px}
+.order{display:flex;align-items:center;justify-content:center;gap:9px;background:var(--wa);color:#06361a;font-weight:600;padding:13px;border-radius:50px;min-height:48px;transition:.25s}
+.order:hover{box-shadow:0 8px 22px rgba(37,211,102,.35);transform:translateY(-2px)}
+
+/* About */
+#about{background:var(--bg2)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about-img{position:relative}
+.about-img img{border-radius:22px;width:100%;aspect-ratio:4/5;object-fit:cover;background:#d8c8b2}
+.about-img::before{content:"";position:absolute;inset:18px -14px -14px 18px;border:2px solid var(--accent);border-radius:22px;z-index:0;opacity:.6}
+.about-img img{position:relative;z-index:1}
+.about p{color:var(--soft);margin-bottom:16px}
+.stats{display:flex;gap:30px;margin-top:28px;flex-wrap:wrap}
+.stats b{display:block;font-family:var(--serif);font-size:2.4rem;color:var(--accent2);filter:brightness(.8);line-height:1.1}
+.stats span{font-size:.85rem;color:var(--soft)}
+
+/* Contact */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin:42px 0}
+.cc{background:var(--card);padding:30px 26px;border-radius:20px;text-align:center;box-shadow:0 2px 14px rgba(60,40,20,.07);transition:transform .3s}
+.cc:hover{transform:translateY(-4px)}
+.ico{width:54px;height:54px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;background:rgba(176,141,87,.15);font-size:1.4rem}
+.cc h3{font-family:var(--serif);font-size:1.4rem;margin-bottom:8px;font-weight:600}
+.cc p,.cc a{color:var(--soft);font-size:.97rem}
+.cc a:hover{color:var(--accent2)}
+
+footer{background:var(--dark);padding:34px 20px calc(34px + env(safe-area-inset-bottom,0px));text-align:center;color:#a99d8d;font-size:.88rem}
+
+/* Floating WhatsApp */
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:10px;background:var(--wa);color:#06361a;font-weight:600;padding:14px 20px;border-radius:50px;box-shadow:0 8px 26px rgba(0,0,0,.35);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55),0 8px 26px rgba(0,0,0,.35)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0),0 8px 26px rgba(0,0,0,.35)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0),0 8px 26px rgba(0,0,0,.35)}}
+.fab svg,.btn svg,.order svg{width:22px;height:22px;fill:currentColor;flex:none}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:820px){
+  section{padding:68px 18px}
+  .burger{display:block;z-index:2}
+  .links{position:fixed;top:0;right:0;height:100vh;height:100dvh;width:78%;max-width:320px;flex-direction:column;justify-content:center;gap:30px;background:var(--dark);transform:translateX(100%);transition:transform .4s ease;box-shadow:-10px 0 40px rgba(0,0,0,.6)}
+  .links.open{transform:none}
+  .links a{font-size:1.25rem}
+  .about{grid-template-columns:1fr;gap:44px}
+  .about-img{max-width:440px;width:92%}
+  .cta .btn{flex:1 1 100%}
+  .pic{height:380px}
+  .fab span{display:none}.fab{padding:15px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <nav class="nav" aria-label="Main navigation">
+    <a href="#home" class="logo">Velora<span>Boutique</span></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    <ul class="links" id="links">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="wrap">
+    <div class="eyebrow reveal" style="color:var(--accent2)">New Season Collection</div>
+    <h1 class="reveal">Dress the part. <em>Own</em> the moment.</h1>
+    <p class="reveal">Velora Boutique brings you premium, effortlessly stylish clothing for women and men. Quality fabrics, flattering fits, and looks you’ll love wearing every day. Order in minutes on WhatsApp.</p>
+    <div class="cta reveal">
+      <a href="#shop" class="btn btn-gold">Shop the Collection</a>
+      <a href="#" class="btn btn-ghost wa-link" data-msg="Hello Velora Boutique, I would like to place an order.">Order on WhatsApp</a>
+    </div>
+  </div>
+  <div class="scroll" aria-hidden="true"></div>
+</section>
+
+<div class="perks">
+  <div class="wrap">
+    <div><b>Fast Delivery</b>Nationwide shipping</div>
+    <div><b>Easy Exchanges</b>Wrong size? We’ll swap it</div>
+    <div><b>Premium Quality</b>Fabrics that last</div>
+    <div><b>Order via WhatsApp</b>Quick, simple, personal</div>
+  </div>
+</div>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="center reveal">
+      <div class="eyebrow">The Collection</div>
+      <h2>Pieces You’ll Live In</h2>
+      <p class="lead">Pick your size, tap “Order on WhatsApp,” and we’ll confirm your order and delivery right in the chat.</p>
+    </div>
+    <div class="chips reveal" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="about-img reveal">
+      <img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=900&q=80" alt="Clothing on display at Velora Boutique" loading="lazy" onerror="this.style.opacity=0">
+    </div>
+    <div class="reveal">
+      <div class="eyebrow">About Us</div>
+      <h2>Fashion that fits your life</h2>
+      <p>Velora Boutique was founded on a simple belief: looking good should feel effortless. We handpick every piece for its quality, comfort, and style, from tailored office wear to relaxed weekend looks.</p>
+      <p>Whether you’re dressing for work, a wedding, or a night out, our team will help you find the perfect fit and put together a look you’re proud to wear.</p>
+      <div class="stats">
+        <div><b>5K+</b><span>Happy customers</span></div>
+        <div><b>200+</b><span>Styles in store</span></div>
+        <div><b>5★</b><span>Customer rating</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap center">
+    <div class="reveal">
+      <div class="eyebrow">Contact</div>
+      <h2>Visit, Call, or Message Us</h2>
+      <p class="lead">Drop by the store, give us a call, or chat on WhatsApp to order and ask about sizes.</p>
+    </div>
+    <div class="cards">
+      <div class="cc reveal"><div class="ico">📍</div><h3>Visit Us</h3><p>8 Admiralty Way, Lekki Phase 1<br>Lagos, Nigeria</p></div>
+      <div class="cc reveal"><div class="ico">🕒</div><h3>Opening Hours</h3><p>Mon – Sat: 9:00 AM – 8:00 PM<br>Sunday: 12:00 PM – 6:00 PM</p></div>
+      <div class="cc reveal"><div class="ico">📞</div><h3>Call Us</h3><p><a href="tel:+2348000000000" id="phoneLink">+234 800 000 0000</a><br><a href="mailto:hello@veloraboutique.com">hello@veloraboutique.com</a></p></div>
+    </div>
+    <a href="#" class="btn btn-wa wa-link reveal" data-msg="Hello Velora Boutique, I would like to place an order.">
+      <svg viewBox="0 0 24 24"><use href="#wa"/></svg> Order on WhatsApp
+    </a>
+  </div>
+</section>
+</main>
+
+<footer>© <span id="yr"></span> Velora Boutique. All rights reserved.</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.93 9.93 0 1 0 12.04 2Zm5.8 14.1c-.25.7-1.44 1.34-1.98 1.38-.5.05-1.13.07-1.82-.15-.42-.13-.96-.3-1.65-.6-2.9-1.25-4.8-4.17-4.94-4.37-.14-.2-1.18-1.57-1.18-3s.75-2.12 1.02-2.41c.27-.3.58-.37.78-.37h.56c.18 0 .43-.07.67.51.25.6.84 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.35.07.12.07.72-.18 1.42Z"/></symbol></svg>
+
+<a href="#" class="fab wa-link" data-msg="Hello Velora Boutique, I would like to place an order." aria-label="Order on WhatsApp">
+  <svg viewBox="0 0 24 24"><use href="#wa"/></svg><span>Order on WhatsApp</span>
+</a>
+
+<script>
+/* ====== EDIT THESE ====== */
+const WHATSAPP_NUMBER = "2348000000000";   // country code + number, no "+" or spaces
+const CURRENCY = "₦";
+const STORE = "Velora Boutique";
+/* ======================== */
+
+const CLOTHES = ["XS","S","M","L","XL","XXL"];
+const PRODUCTS = [
+  {cat:"Women", name:"Linen Wrap Dress",      price:28500, tag:"New",        sizes:CLOTHES, desc:"Breathable linen with a flattering wrap waist. Elegant for brunch, work, or weekends.", img:"photo-1515886657613-9f3515b0c78f"},
+  {cat:"Men",   name:"Tailored Slim Blazer",  price:45000, tag:"Bestseller", sizes:CLOTHES, desc:"A sharp, structured blazer that turns any outfit into a statement.", img:"photo-1507679799987-c73779587ccf"},
+  {cat:"Women", name:"Everyday Satin Set",    price:32000, tag:"",           sizes:CLOTHES, desc:"Soft satin top and trousers in a matching set. Effortless and polished.", img:"photo-1434389677669-e08b4cac3105"},
+  {cat:"Men",   name:"Classic Denim Jacket",  price:30000, tag:"",           sizes:CLOTHES, desc:"Rugged, comfortable and timeless. Layer it over anything.", img:"photo-1591047139829-d91aecb6caea"},
+  {cat:"Accessories", name:"Leather Tote Bag",price:38000, tag:"New",        sizes:null,    desc:"Roomy, durable faux-leather tote with a clean, minimal finish.", img:"photo-1548036328-c9fa89d128fa"},
+  {cat:"Accessories", name:"Street Sneakers", price:35000, tag:"",           sizes:["38","39","40","41","42","43","44","45"], desc:"Cushioned comfort with clean lines. Goes with everything you own.", img:"photo-1542291026-7eec264c27ff"}
+];
+
+const $ = s => document.querySelector(s);
+const waURL = msg => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+const fmt = n => CURRENCY + n.toLocaleString("en-NG");
+const orderMsg = (p, size) => `Hello ${STORE}, I would like to order: ${p.name} (${fmt(p.price)})${size ? ", Size: " + size : ""}.`;
+
+/* WhatsApp links */
+document.querySelectorAll(".wa-link").forEach(a => {
+  a.href = waURL(a.dataset.msg); a.target = "_blank"; a.rel = "noopener";
+});
+$("#phoneLink").href = "tel:+" + WHATSAPP_NUMBER;
+
+/* Shop rendering + filtering */
+const cats = ["All", ...new Set(PRODUCTS.map(p => p.cat))];
+$("#chips").innerHTML = cats.map((c,i) => `<button class="chip${i?"":" on"}" data-cat="${c}">${c}</button>`).join("");
+
+function renderShop(cat){
+  const list = cat === "All" ? PRODUCTS : PRODUCTS.filter(p => p.cat === cat);
+  $("#grid").innerHTML = list.map(p => {
+    const i = PRODUCTS.indexOf(p), first = p.sizes ? p.sizes[2] || p.sizes[0] : "";
+    return `
+    <article class="item reveal in">
+      <div class="pic">
+        <img src="https://images.unsplash.com/${p.img}?auto=format&fit=crop&w=700&q=75" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">
+        ${p.tag ? `<span class="tag">${p.tag}</span>` : ""}
+      </div>
+      <div class="info">
+        <div class="row"><h3>${p.name}</h3><span class="price">${fmt(p.price)}</span></div>
+        <p>${p.desc}</p>
+        ${p.sizes ? `<label class="size">Size
+          <select data-i="${i}">${p.sizes.map(s => `<option${s===first?" selected":""}>${s}</option>`).join("")}</select></label>` : ""}
+        <a class="order" id="o${i}" target="_blank" rel="noopener" href="${waURL(orderMsg(p, first))}">
+          <svg viewBox="0 0 24 24"><use href="#wa"/></svg> Order on WhatsApp</a>
+      </div>
+    </article>`;
+  }).join("");
+}
+renderShop("All");
+
+$("#chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if(!b) return;
+  document.querySelectorAll(".chip").forEach(c => c.classList.remove("on"));
+  b.classList.add("on"); renderShop(b.dataset.cat);
+});
+$("#grid").addEventListener("change", e => {
+  const s = e.target.closest("select"); if(!s) return;
+  const i = s.dataset.i; $("#o" + i).href = waURL(orderMsg(PRODUCTS[i], s.value));
+});
+
+/* Mobile menu */
+const burger = $("#burger"), links = $("#links");
+const closeMenu = () => { links.classList.remove("open"); burger.classList.remove("open"); burger.setAttribute("aria-expanded","false"); };
+burger.addEventListener("click", () => {
+  const open = links.classList.toggle("open");
+  burger.classList.toggle("open", open); burger.setAttribute("aria-expanded", open);
+});
+links.querySelectorAll("a").forEach(a => a.addEventListener("click", closeMenu));
+
+/* Header style + active link */
+const header = $("header"), navLinks = [...links.querySelectorAll("a")];
+const secs = navLinks.map(a => $(a.getAttribute("href")));
+function onScroll(){
+  header.classList.toggle("solid", scrollY > 40);
+  const y = scrollY + 140; let cur = 0;
+  secs.forEach((s,i) => { if(s.offsetTop <= y) cur = i; });
+  navLinks.forEach((a,i) => a.classList.toggle("active", i === cur));
+}
+addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+/* Reveal on scroll */
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll(".reveal:not(.in)").forEach(el => io.observe(el));
+
+$("#yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
